@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasbih Rahman Orion | Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Color Palette & Variables */
+        :root {
+            --bg-color: #FAFAFA;
+            --text-main: #1A1A1A;
+            --text-muted: #666666;
+            --border-color: #E5E5E5;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--text-main);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        a:hover {
+            border-bottom: 1px solid var(--text-main);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Section Setup */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2.section-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        #hero {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 6rem 0;
+            border-bottom: none;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background-color: #EAEAEA;
+        }
+
+        /* Video Section */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            background-color: #EAEAEA;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .video-wrapper iframe, .video-wrapper video, .video-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .video-play-icon svg {
+            width: 28px;
+            height: 28px;
+            margin-left: 4px;
+            fill: #fff;
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+
+        /* Skills Section */
+        .skill-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-group h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Experience & Projects Section */
+        .item {
+            margin-bottom: 2.5rem;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .item-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .item-subtitle {
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        ul.bullets {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul.bullets li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        ul.bullets li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--border-color);
+        }
+
+        /* Education & Achievements */
+        .edu-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .achievement-list {
+            list-style-type: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .achievement-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            #hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 1.5rem;
+                padding: 4rem 0;
+            }
+            
+            .item-header {
+                flex-direction: column;
+            }
+            
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <section id="hero" class="visible">
+            <div class="hero-content">
+                <h1>Tasbih Rahman Orion</h1>
+                <h2>Backend-Focused Software Engineer</h2>
+                <p class="about-text">Node.js, NestJS, and scalable microservices specialist. Building high-performance APIs and data-driven systems.</p>
+            </div>
+            <img src="/images/profile.png" alt="Tasbih Rahman Orion" class="profile-img">
+        </section>
+
+        <section id="video">
+            <h2 class="section-title">Introduction</h2>
+            <div class="video-wrapper">
+                <span class="video-play-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <img src="images/video.jpg" alt="Introduction">
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-title">Career Objective</h2>
+            <p class="about-text">
+                Backend-focused software engineer specializing in Node.js, NestJS, and scalable microservices. Experienced in building high-performance APIs and data-driven systems that serve large user bases. Seeking to contribute to impactful products while continuing to grow in distributed systems and backend architecture.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            
+            <div class="skill-group">
+                <h3>Languages</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">C/C++</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Frameworks</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">NestJS</span>
+                    <span class="skill-tag">Express</span>
+                    <span class="skill-tag">.NET</span>
+                    <span class="skill-tag">React</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Databases & Tools</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">MongoDB</span>
+                    <span class="skill-tag">Redis</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Nginx</span>
+                    <span class="skill-tag">AWS EC2</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">Experience</h2>
+            
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Walton Hi-Tech Industries PLC</span>
+                    <span class="item-meta">Sep 2025 - Nov 2025</span>
+                </div>
+                <div class="item-subtitle">Software Engineer Intern | Onsite</div>
+                <ul class="bullets">
+                    <li>Developed RESTful APIs using Express.js, enabling seamless distributor–customer workflows on Amar Awaz, used by 100K+ users.</li>
+                    <li>Developed and deployed a custom-trained YOLOv8x MICR check detector via ONNX in a NestJS microservice, achieving 99% accuracy and reducing KYC verification time by 94%.</li>
+                    <li>Deployed a ResNet18 warranty card classifier with Redis caching in NestJS, reaching 94% accuracy and preventing $80K in Q4 2025 fraudulent returns.</li>
+                    <li>Boosted Amar Awaz dashboard performance 6x by refactoring backend queries, reducing payload size by 80%.</li>
+                    <li>Fixed 28+ frontend and backend bugs and built 6 reusable React components, boosting system stability by 30%.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title">Selected Projects</h2>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Linkr – URL Shortener</span>
+                </div>
+                <div class="item-subtitle">Node.js, NestJS, PostgreSQL, Redis, Docker, Nginx, OAuth 2.0</div>
+                <ul class="bullets">
+                    <li>Built a scalable URL shortener supporting 281 trillion unique 8-character URLs, achieving sub-millisecond responses and 30% load reduction via Redis caching.</li>
+                    <li>Containerized with Docker and set up Nginx load balancing, ensuring reliability for 10K+ concurrent requests.</li>
+                    <li>Secured with OAuth 2.0 Google authentication and JWT tokens, plus rate-limiting to prevent abuse.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Subscription Management API</span>
+                </div>
+                <div class="item-subtitle">Node.js, Express, MongoDB, Arcjet, Upstash</div>
+                <ul class="bullets">
+                    <li>Built a subscription tracking API, allowing users to manage various recurring services in one place.</li>
+                    <li>Integrated Arcjet for bot detection and rate-limiting, cutting abuse by 40%, and added Nodemailer with Upstash for automated reminders, lifting engagement by 20%.</li>
+                    <li>Containerized the application with Docker, simplifying deployment and ensuring consistent performance across diverse environments.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Education & Achievements</h2>
+            
+            <div class="edu-item">
+                <div class="item-header">
+                    <span class="item-title">BSc – Computer Science and Engineering</span>
+                    <span class="item-meta">2024 - Present</span>
+                </div>
+                <div class="item-subtitle">American International University – Bangladesh</div>
+            </div>
+
+            <div class="edu-item">
+                <div class="item-header">
+                    <span class="item-title">HSC – Science Group</span>
+                    <span class="item-meta">2023</span>
+                </div>
+                <div class="item-subtitle">Dinajpur Government College</div>
+            </div>
+
+            <div class="edu-item">
+                <div class="item-header">
+                    <span class="item-title">SSC – Science Group</span>
+                    <span class="item-meta">2021</span>
+                </div>
+                <div class="item-subtitle">Dinajpur Zilla School</div>
+            </div>
+
+            <h3 style="font-size: 1.1rem; font-weight: 500; margin: 2rem 0 1rem 0;">Programming Achievements</h3>
+            <ul class="achievement-list">
+                <li><strong>Rank 35</strong> – ICPC Dhaka Regional Preliminary 2025</li>
+                <li><strong>Rank 24</strong> – ICPC Dhaka Regional 2025</li>
+                <li><strong>Rank 05</strong> – Intra AIUB Programming Contest 2024</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:tasbihrahmanorion@gmail.com">tasbihrahmanorion@gmail.com</a></p>
+                <p><strong>Phone:</strong> +880 1324 317806</p>
+                <p><strong>Location:</strong> Basundhara, Dhaka</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; <script>document.write(new Date().getFullYear())</script> Tasbih Rahman Orion. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll("section");
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            sections.forEach((section) => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
